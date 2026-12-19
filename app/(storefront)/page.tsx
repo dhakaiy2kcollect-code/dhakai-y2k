@@ -1,14 +1,7 @@
-import dynamic from "next/dynamic";
+import CategoryCarousel from "@/components/CategoryCarousel";
+import ProductCarousel from "@/components/ProductCarousel";
 import Link from "next/link";
 import { getProducts, getCategories } from "@/lib/products-server";
-
-const CategoryCarousel = dynamic(() => import("@/components/CategoryCarousel"), {
-  loading: () => <div className="h-[600px] bg-bg animate-pulse" />,
-});
-
-const ProductCarousel = dynamic(() => import("@/components/ProductCarousel"), {
-  loading: () => <div className="h-[600px] bg-bg animate-pulse" />,
-});
 
 export default async function Home() {
   const allProducts = await getProducts();
@@ -17,7 +10,7 @@ export default async function Home() {
   const featuredCategories = allCategories.filter((c) => c.show_on_home);
 
   return (
-    <div className="min-h-screen overflow-hidden pt-0">
+    <div className="min-h-screen pt-0">
       
       <section className="relative h-[90vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center">

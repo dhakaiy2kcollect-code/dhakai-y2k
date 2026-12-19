@@ -55,7 +55,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [cart, isMounted]);
 
   useEffect(() => {
-    document.body.style.overflow = isCartOpen ? "hidden" : "";
+    if (isCartOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
     return () => {
       document.body.style.overflow = "";
     };
