@@ -5,7 +5,13 @@ import Link from "next/link";
 import { Product } from "@/lib/products";
 import { useState } from "react";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({
+  product,
+  priority = false,
+}: {
+  product: Product;
+  priority?: boolean;
+}) {
   const [isHovered, setIsHovered] = useState(false);
   const onSale = product.old_price && product.old_price > product.price;
   const isOutOfStock = product.stock_status === "outofstock" || product.stock === 0;
@@ -22,13 +28,13 @@ export default function ProductCard({ product }: { product: Product }) {
     >
       <div className="relative w-full aspect-square overflow-hidden bg-surface border border-red-main/30 group-hover:border-red-glow transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(220,20,60,0.4)]">
         
-        {/* Main Image */}
         <div className="absolute inset-0 w-full h-full">
           {product.image ? (
             <Image
               src={product.image}
               alt={product.name}
               fill
+              priority={priority}
               sizes="(max-width: 768px) 50vw, 25vw"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -41,9 +47,12 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
         </div>
 
-        {/* Second Image (Hover) */}
         {hasMultipleImages && (
-          <div className={`absolute inset-0 w-full h-full transition-opacity duration-500 ${isHovered ? "opacity-100" : "opacity-0"}`}>
+          <div
+            className={`absolute inset-0 w-full h-full transition-opacity duration-500 ${
+              isHovered ? "opacity-100" : "opacity-0"
+            }`}
+          >
             <Image
               src={secondImage!}
               alt={`${product.name} - View 2`}
@@ -54,14 +63,12 @@ export default function ProductCard({ product }: { product: Product }) {
           </div>
         )}
 
-        {/* Sale Badge */}
         {onSale && !isOutOfStock && (
           <span className="absolute top-3 left-3 bg-red-main text-offwhite text-xs font-display px-2 py-1 tracking-wider z-10">
             SALE
           </span>
         )}
 
-        {/* Out of Stock Overlay */}
         {isOutOfStock && (
           <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] flex items-center justify-center z-10">
             <span className="border border-red-glow text-red-glow font-display tracking-widest text-sm px-4 py-2 bg-black/50">
@@ -70,7 +77,7 @@ export default function ProductCard({ product }: { product: Product }) {
           </div>
         )}
       </div>
-      
+
       <div className="mt-3">
         <h3 className="font-display text-lg tracking-wide text-offwhite group-hover:text-red-glow transition-colors truncate">
           {product.name}

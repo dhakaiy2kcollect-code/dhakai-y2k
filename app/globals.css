@@ -176,3 +176,11 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #DC143C;
 }
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

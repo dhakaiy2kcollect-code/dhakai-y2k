@@ -20,13 +20,12 @@ export default async function ShopPage({
   const allProducts = await getProducts();
   const allCategories = await getCategories();
 
-  // Case-insensitive & trimmed category filter
-  let filteredProducts = categoryFilter === "all"
-    ? allProducts
-    : allProducts.filter(
-        (p) =>
-          p.category.trim().toLowerCase() === categoryFilter.trim().toLowerCase()
-      );
+  let filteredProducts =
+    categoryFilter === "all"
+      ? allProducts
+      : allProducts.filter(
+          (p) => p.category.trim().toLowerCase() === categoryFilter.trim().toLowerCase()
+        );
 
   if (searchQuery) {
     filteredProducts = filteredProducts.filter(
@@ -74,7 +73,6 @@ export default async function ShopPage({
           </Suspense>
         </div>
 
-        {/* Dynamic Category Filter */}
         <div className="flex overflow-x-auto gap-3 mb-10 pb-4 scrollbar-hide">
           <Link
             href={`/shop${searchQuery ? `?q=${searchQuery}` : ""}`}
@@ -87,8 +85,7 @@ export default async function ShopPage({
             ALL
           </Link>
           {allCategories.map((cat) => {
-            const isActive =
-              categoryFilter.trim().toLowerCase() === cat.name.trim().toLowerCase();
+            const isActive = categoryFilter.trim().toLowerCase() === cat.name.trim().toLowerCase();
             return (
               <Link
                 key={cat.id}
@@ -107,8 +104,8 @@ export default async function ShopPage({
 
         {paginatedProducts.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
-            {paginatedProducts.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {paginatedProducts.map((p, i) => (
+              <ProductCard key={p.id} product={p} priority={i < 4} />
             ))}
           </div>
         ) : (

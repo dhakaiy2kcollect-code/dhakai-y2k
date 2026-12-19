@@ -27,7 +27,7 @@ export type Category = {
 
 export async function getProducts(): Promise<Product[]> {
   "use cache";
-  cacheLife("seconds");
+  cacheLife("minutes");
 
   const { data, error } = await supabase
     .from("products")
@@ -42,7 +42,7 @@ export async function getProducts(): Promise<Product[]> {
 
 export async function getProductById(id: string): Promise<Product | null> {
   "use cache";
-  cacheLife("seconds");
+  cacheLife("minutes");
 
   const { data, error } = await supabase
     .from("products")
@@ -59,7 +59,7 @@ export async function getProductById(id: string): Promise<Product | null> {
 
 export async function getCategories(): Promise<Category[]> {
   "use cache";
-  cacheLife("seconds");
+  cacheLife("minutes");
 
   const { data, error } = await supabase
     .from("categories")
@@ -75,7 +75,7 @@ export async function getCategories(): Promise<Category[]> {
 
 export async function getSettings(): Promise<Record<string, string>> {
   "use cache";
-  cacheLife("seconds");
+  cacheLife("minutes");
 
   const { data, error } = await supabase
     .from("site_settings")
